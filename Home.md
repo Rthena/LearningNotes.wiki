@@ -4,15 +4,18 @@
 
 2、@synthesize 的语义是如果你没有手动实现 setter 方法和 getter 方法，那么编译器会自动为你加上这两个方法。  
 
-3、当你在子类中重载了父类中的属性，你必须 使用 @synthesize 来手动合成ivar。   
+3、①.当你在子类中重载了父类中的属性，你必须 使用 @synthesize 来手动合成ivar。   
+②.当你同时重写了 setter 和 getter 时，系统就不会生成 ivar（实例变量/成员变量）。这时候有两种选择： 
 `@interface Person : NSObject`   
 `@property (nonatomic, copy) NSString *name;`   
 `@property (nonatomic, assign) int age;`   
 `@property (nonatomic, assign) int height;`   
 `@end`  
 
-`@implementation Student`  
-`@synthesize age = _age;`  
+`@implementation Student{
+    int  _age;
+}`  
+`//@synthesize age = _age;`  
 `- (int)age{`  
     `return _age;`  
 `}`  
